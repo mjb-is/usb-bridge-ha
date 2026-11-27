@@ -1,0 +1,41 @@
+name: usb-bridge
+version: "0.1.0"
+slug: usb_bridge
+description: >-
+  Use USB devices plugged into other machines (Zigbee, Z-Wave, Bluetooth,
+  serial adapters) as if they were plugged in here, over an encrypted, paired
+  link. Also shares this machine's USB devices with others.
+url: https://github.com/mjb-is/usb-bridge
+arch:
+  - amd64
+  - aarch64
+init: false
+startup: services
+boot: auto
+ingress: true
+ingress_port: 8099
+panel_icon: mdi:usb-port
+panel_title: USB bridge
+kernel_modules: true
+# Attaching and sharing write to /sys (vhci_hcd attach, usbip-host bind),
+# which Home Assistant mounts read-only; run.sh remounts it writable, which
+# needs SYS_ADMIN and no AppArmor profile (the default one denies mount).
+apparmor: false
+privileged:
+  - SYS_MODULE
+  - SYS_ADMIN
+  - NET_ADMIN
+usb: true
+udev: true
+ports:
+  3241/tcp: 3241
+ports_description:
+  3241/tcp: Other machines connect here (not needed when they use reverse connect)
+options:
+  name: homeassistant
+  link_timeout: 120
+  debug: false
+schema:
+  name: match(^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$)
+  link_timeout: int(20,900)
+  debug: bool

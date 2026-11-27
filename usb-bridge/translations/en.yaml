@@ -1,0 +1,16 @@
+configuration:
+  name:
+    name: Node name
+    description: >-
+      The name other machines see for this one. Used the first time the app
+      starts; after that the saved name is kept.
+  link_timeout:
+    name: Link timeout (seconds)
+    description: >-
+      How long a stalled connection is kept before reconnecting. Raise it for
+      mobile links with long outages.
+  debug:
+    name: Debug logging
+    description: More detail in the log.
+network:
+  3241/tcp: Other machines connect here (not needed when they use reverse connect)
