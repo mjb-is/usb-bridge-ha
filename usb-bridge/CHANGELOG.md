@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0
+
+- Ready-made images for amd64 and aarch64 on ghcr.io, so the app installs from
+  the repository without building anything. Built from the usb-bridge 0.2.0
+  release binaries.
+- The Dockerfile still builds the app locally from binaries in
+  usb-bridge/bin.
+
 ## 0.1.0
 
 - First version: the usb-bridge node in Home Assistant OS, with its page in

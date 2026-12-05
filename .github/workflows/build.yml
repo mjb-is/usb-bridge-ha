@@ -1,0 +1,135 @@
+name: build
+# Builds the app images for amd64 and aarch64 and pushes them to
+# ghcr.io/mjb-is/usb-bridge-ha-{arch} as :<version> and :latest.
+#
+# Push a tag such as v0.2.0 (it must match "version" in usb-bridge/config.yaml)
+# or run the workflow by hand. The usbbridge binary is not built here: it is
+# downloaded from a usb-bridge release and checked against that release's
+# SHA256SUMS.txt before it goes into the image.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Image version tag. Empty uses the version in usb-bridge/config.yaml.
+        type: string
+        default: ''
+      release:
+        description: usb-bridge release tag to take the binaries from (for example v0.2.0). Empty uses the newest release.
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  UPSTREAM: mjb-is/usb-bridge
+  REGISTRY: ghcr.io
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            platform: linux/amd64
+            goarch: amd64
+          - arch: aarch64
+            platform: linux/arm64
+            goarch: arm64
+    env:
+      INPUT_VERSION: ${{ inputs.version }}
+      INPUT_RELEASE: ${{ inputs.release }}
+      # A repository secret USB_BRIDGE_TOKEN (read access to the usb-bridge
+      # repository) is only needed while that repository is private.
+      GH_TOKEN: ${{ secrets.USB_BRIDGE_TOKEN || github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Work out the version
+        id: v
+        shell: bash
+        run: |
+          set -euo pipefail
+          cfg=$(sed -n 's/^version: *"\{0,1\}\([^" ]*\)"\{0,1\} *$/\1/p' usb-bridge/config.yaml | head -n 1)
+          if [ -z "$cfg" ]; then echo "no version in usb-bridge/config.yaml" >&2; exit 1; fi
+          if [ "${GITHUB_REF_TYPE}" = tag ]; then
+            ver="${GITHUB_REF_NAME#v}"
+            if [ "$ver" != "$cfg" ]; then
+              echo "tag $GITHUB_REF_NAME does not match version $cfg in usb-bridge/config.yaml" >&2
+              exit 1
+            fi
+          else
+            ver="${INPUT_VERSION:-$cfg}"
+          fi
+          if ! [[ "$ver" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "version $ver is not MAJOR.MINOR.PATCH[-suffix]" >&2
+            exit 1
+          fi
+          echo "version=$ver" >> "$GITHUB_OUTPUT"
+
+      - name: Find the usb-bridge release
+        id: rel
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="${INPUT_RELEASE}"
+          if [ -z "$tag" ]; then
+            # releases/latest skips pre-releases (every v0.x is one), so list them.
+            tag=$(gh api "repos/${UPSTREAM}/releases?per_page=1" --jq '.[0].tag_name')
+          fi
+          if ! [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "release tag '$tag' is not vMAJOR.MINOR.PATCH[-suffix]" >&2
+            exit 1
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "usb-bridge release: $tag"
+
+      - name: Download and check the binary
+        shell: bash
+        env:
+          TAG: ${{ steps.rel.outputs.tag }}
+          GOARCH: ${{ matrix.goarch }}
+        run: |
+          set -euo pipefail
+          rv="${TAG#v}"
+          asset="usbbridge-${rv}-linux-${GOARCH}"
+          mkdir -p dl usb-bridge/bin
+          gh release download "$TAG" -R "$UPSTREAM" -D dl -p "$asset" -p SHA256SUMS.txt
+          cd dl
+          grep -F "  ${asset}" SHA256SUMS.txt | grep -x ".\{64\}  ${asset}" > want.txt
+          test "$(wc -l < want.txt)" -eq 1
+          sha256sum -c want.txt
+          cd ..
+          install -m 0755 "dl/${asset}" "usb-bridge/bin/usbbridge-${GOARCH}"
+
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: usb-bridge
+          platforms: ${{ matrix.platform }}
+          push: true
+          tags: |
+            ${{ env.REGISTRY }}/mjb-is/usb-bridge-ha-${{ matrix.arch }}:${{ steps.v.outputs.version }}
+            ${{ env.REGISTRY }}/mjb-is/usb-bridge-ha-${{ matrix.arch }}:latest
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.version=${{ steps.v.outputs.version }}
+            org.opencontainers.image.licenses=GPL-3.0-or-later
+            org.opencontainers.image.description=usb-bridge app for Home Assistant (${{ matrix.arch }}, usb-bridge ${{ steps.rel.outputs.tag }})

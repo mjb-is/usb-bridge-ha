@@ -1,6 +1,10 @@
 name: usb-bridge
-version: "0.1.0"
+version: "0.2.0"
 slug: usb_bridge
+# Ready-made images, built by .github/workflows/build.yml. Delete this line to
+# build the app on the Home Assistant machine from the Dockerfile instead
+# (the local app route, which needs the binaries in usb-bridge/bin).
+image: "ghcr.io/mjb-is/usb-bridge-ha-{arch}"
 description: >-
   Use USB devices plugged into other machines (Zigbee, Z-Wave, Bluetooth,
   serial adapters) as if they were plugged in here, over an encrypted, paired

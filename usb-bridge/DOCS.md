@@ -15,15 +15,20 @@ usb-bridge is a working name and may change before 1.0.
 
 ## Getting started
 
-1. Install usb-bridge on the machine with the device and share the device
+1. Install the app. In Settings > Apps > App store choose the three dots,
+   then Repositories, add `https://github.com/mjb-is/usb-bridge-ha`, and close
+   the dialog. Open usb-bridge in the store, choose Install, then turn on Show
+   in sidebar and Start. (To use your own build instead, see Install as a
+   local app in the repository README.)
+2. Install usb-bridge on the machine with the device and share the device
    there (`sudo usbbridge share 10c4:ea60`). See the
    [usb-bridge manual](https://github.com/mjb-is/usb-bridge/tree/main/docs/manual).
-2. On that machine run `sudo usbbridge pair-code`. The code is valid for 10
+3. On that machine run `sudo usbbridge pair-code`. The code is valid for 10
    minutes.
-3. Open USB bridge in the sidebar, choose Pair with a machine, and enter the
+4. Open USB bridge in the sidebar, choose Pair with a machine, and enter the
    machine's address and the code.
-4. Under Peers, choose the machine and Attach the device.
-5. Point Zigbee2MQTT or ZHA at the device's `/dev/serial/by-id/...` path.
+5. Under Peers, choose the machine and Attach the device.
+6. Point Zigbee2MQTT or ZHA at the device's `/dev/serial/by-id/...` path.
 
 If the machine with the device cannot accept connections (4G, CGNAT, no
 port forward), use reverse connect instead: choose Show pairing code here,
