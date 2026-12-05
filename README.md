@@ -12,7 +12,9 @@ serial adapter at another site, as if it were plugged into Home Assistant.
 The link is encrypted and paired. A Home Assistant VM then needs no USB
 passthrough and can move between hosts.
 
-Home Assistant can also share its own USB devices with other machines.
+Home Assistant can both use devices shared by other machines and share its own
+USB devices with them. The other machine can be a Raspberry Pi, an ESP32-S3
+board (which shares only), a Linux or Windows PC, or another Home Assistant.
 
 usb-bridge is a working name and may change before 1.0.
 
@@ -42,16 +44,32 @@ connect for machines that cannot accept connections.
 Add this repository to Home Assistant and install the app from it. Ready-made
 images for 64 bit Intel/AMD and 64 bit ARM are downloaded automatically.
 
-1. In Home Assistant open Settings > Apps > App store.
-2. Choose the three dots at the top right, then Repositories.
-3. Add `https://github.com/mjb-is/usb-bridge-ha` and choose Add, then Close.
-4. Find usb-bridge in the store (reload the page if it is not there yet),
-   choose Install, then turn on Show in sidebar and Start.
+The quickest way is this link, which opens your own Home Assistant (through
+my.home-assistant.io) with the repository address filled in:
 
-### Install as a local app instead
+[Add the repository to my Home Assistant](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fmjb-is%2Fusb-bridge-ha)
 
-Use this to test your own build of usb-bridge, or if the images cannot be
-downloaded:
+Or do it by hand. These steps use the labels of Home Assistant 2026.11:
+
+1. In Home Assistant go to Settings, Apps, and select Install app at the
+   bottom right. This opens the App store.
+2. Open the menu with the three dots at the top right and choose Repositories.
+3. Select Add, enter `https://github.com/mjb-is/usb-bridge-ha` and select Add.
+4. Back in the App store, usb-bridge appears under usb-bridge apps. Select it,
+   then Install, then Start, and turn on Show in sidebar.
+
+Home Assistant looks for new versions of the app every few hours. To look
+straight away, open the App store, then the three dots menu, and choose Check
+for updates; the app's page then offers the update.
+
+On Home Assistant before 2026.2, apps were called add-ons: the same steps
+start from Settings, Add-ons, Add-on store. usb-bridge is an app, not an
+integration, so HACS and the Marketplace do not install it.
+
+### Install as a local app instead (for developers)
+
+Most people should use the repository above. This route is for testing your
+own build of usb-bridge, or if the images cannot be downloaded:
 
 1. Build the binaries from the usb-bridge repository (`GOOS=linux`,
    `GOARCH=amd64` and `arm64`, `CGO_ENABLED=0`) and put them in
@@ -75,8 +93,7 @@ way the sidebar page does. They are for testing.
 match `version` in `usb-bridge/config.yaml`) or when it is run by hand. It
 downloads the `usbbridge` binaries from the usb-bridge GitHub release, checks
 them against that release's `SHA256SUMS.txt`, and pushes the version tag and
-`latest`. A repository secret `USB_BRIDGE_TOKEN` is only needed while the
-usb-bridge repository is private.
+`latest`. Both repositories are public, so no access token is needed.
 
 ## Limits
 

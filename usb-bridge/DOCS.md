@@ -13,13 +13,35 @@ after outages and restarts.
 
 usb-bridge is a working name and may change before 1.0.
 
+## Installing the app
+
+Home Assistant can both use devices shared by other machines and share its own.
+usb-bridge is an app, not an integration, so HACS and the Marketplace do not
+install it. Add its repository instead. The quickest way is this link, which
+opens your own Home Assistant (through my.home-assistant.io) with the
+repository address filled in:
+
+[Add the repository to my Home Assistant](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fmjb-is%2Fusb-bridge-ha)
+
+Or do it by hand, with the labels of Home Assistant 2026.11:
+
+1. In Home Assistant go to Settings, Apps, and select Install app at the
+   bottom right. This opens the App store.
+2. Open the menu with the three dots at the top right and choose Repositories.
+3. Select Add, enter `https://github.com/mjb-is/usb-bridge-ha` and select Add.
+4. Back in the App store, usb-bridge appears under usb-bridge apps. Select it,
+   then Install, then Start, and turn on Show in sidebar.
+
+Home Assistant looks for new versions of the app every few hours. To look
+straight away, open the App store, then the three dots menu, and choose Check
+for updates; the app's page then offers the update.
+
+On Home Assistant before 2026.2, apps were called add-ons: the same steps
+start from Settings, Add-ons, Add-on store.
+
 ## Getting started
 
-1. Install the app. In Settings > Apps > App store choose the three dots,
-   then Repositories, add `https://github.com/mjb-is/usb-bridge-ha`, and close
-   the dialog. Open usb-bridge in the store, choose Install, then turn on Show
-   in sidebar and Start. (To use your own build instead, see Install as a
-   local app in the repository README.)
+1. Install the app (see Installing the app below).
 2. Install usb-bridge on the machine with the device and share the device
    there (`sudo usbbridge share 10c4:ea60`). See the
    [usb-bridge manual](https://github.com/mjb-is/usb-bridge/tree/main/docs/manual).
