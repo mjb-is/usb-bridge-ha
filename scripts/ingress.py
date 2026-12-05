@@ -1,7 +1,7 @@
 """Call the usb-bridge app on a Home Assistant test machine the way the sidebar
 page does: through Home Assistant's ingress proxy, with an ingress session.
 
-    python ingress.py --ha http://192.0.2.30 --token-file CONFIG page
+    python ingress.py --ha http://192.0.2.20 --token-file CONFIG page
     python ingress.py --ha ... --token-file ... call GetOverview
     python ingress.py --ha ... --token-file ... call Pair '"192.0.2.10"' '"CODE"' false
 

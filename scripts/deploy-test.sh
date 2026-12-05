@@ -1,14 +1,16 @@
 #!/bin/bash
 # Copy the app to a Home Assistant OS test machine as a local app, then
 # install (or rebuild) and start it, and show its log.
-#   scripts/deploy-test.sh HAOS_IP [BUILD_HOST]
-# BUILD_HOST (default 192.0.2.10) has ~/src/dist/ha/usbbridge-{amd64,arm64}.
+#   scripts/deploy-test.sh HAOS_IP BUILD_HOST
+# BUILD_HOST (for example 192.0.2.10) has ~/src/dist/ha/usbbridge-{amd64,arm64},
+# built from the usb-bridge repository. Set BUILD_USER if your user name there
+# differs from your local one.
 # The test machine needs the Terminal & SSH app with key login as root.
 set -euo pipefail
-ha=${1:?HAOS address}; build=${2:-192.0.2.10}
+ha=${1:?HAOS address}; build=${2:?build host address}; user=${BUILD_USER:-$USER}
 cd "$(dirname "$0")/.."
 mkdir -p usb-bridge/bin
-scp -q "user@$build:src/dist/ha/usbbridge-amd64" "user@$build:src/dist/ha/usbbridge-arm64" usb-bridge/bin/
+scp -q "$user@$build:src/dist/ha/usbbridge-amd64" "$user@$build:src/dist/ha/usbbridge-arm64" usb-bridge/bin/
 sed -i 's/\r$//' usb-bridge/run.sh
 tar -czf /tmp/usb-bridge-app.tgz -C usb-bridge .
 scp -q /tmp/usb-bridge-app.tgz "root@$ha:/tmp/"

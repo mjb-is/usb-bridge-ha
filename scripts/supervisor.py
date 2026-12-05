@@ -1,7 +1,7 @@
 """Call a Supervisor API endpoint on a Home Assistant test machine through the
 websocket API (what the app page does). The token is never printed.
 
-    python supervisor.py --ha http://192.0.2.30 --token-file CONFIG post /addons/local_usb_bridge/security '{"protected": false}'
+    python supervisor.py --ha http://192.0.2.20--token-file CONFIG post /addons/local_usb_bridge/security '{"protected": false}'
     python supervisor.py --ha ... --token-file ... get /addons/local_usb_bridge/info
 """
 import argparse
