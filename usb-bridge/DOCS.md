@@ -11,39 +11,49 @@ The link is encrypted (TLS 1.3) and paired: machines only talk to machines
 they were paired with using a one-time code. Devices come back by themselves
 after outages and restarts.
 
+usb-bridge is a working name and may change before 1.0.
+
 ## Getting started
 
 1. Install usb-bridge on the machine with the device and share the device
-   there (`sudo usbbridge share 10c4:ea60`). See the usb-bridge manual.
-2. On that machine run `sudo usbbridge pair-code`.
-3. Open **USB bridge** in the sidebar, choose **Pair with a machine**, enter
-   the machine's address and the code.
-4. Under **Peers**, choose the machine and **Attach** the device.
+   there (`sudo usbbridge share 10c4:ea60`). See the
+   [usb-bridge manual](https://github.com/mjb-is/usb-bridge/tree/main/docs/manual).
+2. On that machine run `sudo usbbridge pair-code`. The code is valid for 10
+   minutes.
+3. Open USB bridge in the sidebar, choose Pair with a machine, and enter the
+   machine's address and the code.
+4. Under Peers, choose the machine and Attach the device.
 5. Point Zigbee2MQTT or ZHA at the device's `/dev/serial/by-id/...` path.
 
 If the machine with the device cannot accept connections (4G, CGNAT, no
-port forward), use reverse connect instead: choose **Show pairing code** here,
+port forward), use reverse connect instead: choose Show pairing code here,
 and on the other machine run `sudo usbbridge pair HOME-ADDRESS CODE --reverse`.
-Home Assistant must be reachable from there on TCP 3241.
+Home Assistant must be reachable from there on TCP 3241 (a port forward or a
+VPN).
 
 ## Options
 
-- **Node name**: the name other machines see. Used the first time the app
-  starts; after that the saved name is kept.
-- **Link timeout**: seconds a stalled connection is kept before reconnecting
-  (20 to 900). Raise it for mobile links with long outages.
-- **Debug logging**: more detail in the log.
+* Node name: the name other machines see. Used the first time the app
+  starts; after that the saved name is kept. The default is `homeassistant`.
+* Link timeout: seconds a stalled connection is kept before reconnecting (20
+  to 900, default 120). Raise it for mobile links with long outages.
+* Debug logging: more detail in the log.
 
-Port 3241/tcp is where other machines connect. Clear it if every other
-machine uses reverse connect.
+Port 3241/tcp is where other machines connect. Clear it under Network if every
+other machine uses reverse connect.
 
-## Permissions
+## Security and permissions
 
-The app loads the kernel's USB/IP drivers and needs to write to `/sys`, which
-Home Assistant mounts read-only in apps, so it remounts it when it starts.
-That needs SYS_ADMIN and no AppArmor profile, which lowers the security
-rating Home Assistant shows. It does not need full access, and Protection
-mode can stay on. The sidebar page is only reachable through Home Assistant.
+* Only paired machines can use this node's devices. By default only paired
+  machines can connect to port 3241, and a new machine only while a pairing
+  code is shown.
+* The sidebar page is only reachable through Home Assistant, which logs users
+  in. The app refuses it from anywhere else.
+* The app loads the kernel's USB/IP drivers and needs to write to `/sys`,
+  which Home Assistant mounts read-only in apps, so it remounts it when it
+  starts. That needs SYS_ADMIN and no AppArmor profile, which lowers the
+  security rating Home Assistant shows. It does not need full access, and
+  Protection mode can stay on.
 
 ## Things to know
 
@@ -51,3 +61,20 @@ mode can stay on. The sidebar page is only reachable through Home Assistant.
   Zigbee2MQTT or ZHA see the device disappear for a few seconds and
   reconnect. The app starts before Home Assistant when the machine boots.
 - Use the device's `/dev/serial/by-id/...` path, not `/dev/ttyUSB0`.
+- One machine uses a shared device at a time.
+- Webcams, audio and fast storage do not suit a network link. Dongles and
+  serial adapters do.
+- The usb-bridge command line is not available inside Home Assistant. Use
+  the sidebar page.
+
+## Troubleshooting
+
+- The page says the service has stopped or is starting: check the app's log.
+- The log says `/sys` is read-only, so devices cannot be attached or shared:
+  the app is running with an AppArmor profile or without SYS_ADMIN. Reinstall
+  it and keep the default settings.
+- Pairing fails with "no active pairing code": the code expired or was used.
+  Make a new one.
+- An attachment stays "waiting": the page shows the reason. The usb-bridge
+  [troubleshooting guide](https://github.com/mjb-is/usb-bridge/blob/main/docs/manual/troubleshooting.md)
+  explains the messages.
