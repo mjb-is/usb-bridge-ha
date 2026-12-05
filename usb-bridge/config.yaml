@@ -1,5 +1,5 @@
 name: usb-bridge
-version: "0.2.0"
+version: "0.2.1"
 slug: usb_bridge
 # Ready-made images, built by .github/workflows/build.yml. Delete this line to
 # build the app on the Home Assistant machine from the Dockerfile instead
