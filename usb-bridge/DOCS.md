@@ -7,6 +7,11 @@ Hardware with its usual `/dev/serial/by-id/...` name, so Zigbee2MQTT, ZHA and
 Z-Wave JS use it unchanged. Home Assistant can also share its own USB
 devices with other machines.
 
+The other machine can be a Linux PC or server, a Raspberry Pi or a Windows PC
+with usb-bridge installed, an ESP32-S3 or ESP32-P4 board running the
+usb-bridge firmware (these only share), or another Home Assistant with this
+app.
+
 The link is encrypted (TLS 1.3) and paired: machines only talk to machines
 they were paired with using a one-time code. Devices come back by themselves
 after outages and restarts.

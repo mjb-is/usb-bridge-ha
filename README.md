@@ -12,9 +12,18 @@ serial adapter at another site, as if it were plugged into Home Assistant.
 The link is encrypted and paired. A Home Assistant VM then needs no USB
 passthrough and can move between hosts.
 
-Home Assistant can both use devices shared by other machines and share its own
-USB devices with them. The other machine can be a Raspberry Pi, an ESP32-S3
-board (which shares only), a Linux or Windows PC, or another Home Assistant.
+The device can be plugged into any machine running usb-bridge, in the same
+house or at another site:
+
+* a Linux PC or server, or a Raspberry Pi, with usb-bridge installed
+* a Windows PC with usb-bridge installed
+* an ESP32-S3 or ESP32-P4 board running the usb-bridge firmware, a small low
+  power box that only shares its devices (see
+  [suitable boards](https://github.com/mjb-is/usb-bridge/tree/main/firmware/esp32);
+  ESP32-P4 firmware files come with the next usb-bridge release)
+* another Home Assistant with this app
+
+Home Assistant can also share its own USB devices with any of these.
 
 usb-bridge is a working name and may change before 1.0.
 
@@ -27,9 +36,11 @@ Assistant machine. The app runs on 64 bit Intel/AMD and 64 bit ARM.
 ## Quick start
 
 1. Install usb-bridge on the machine with the device and share the device
-   there (see the [usb-bridge manual](https://github.com/mjb-is/usb-bridge/tree/main/docs/manual)).
+   there (see the [usb-bridge manual](https://github.com/mjb-is/usb-bridge/tree/main/docs/manual)),
+   or flash the usb-bridge firmware on an ESP32 board.
 2. Install this app (see Install below) and turn on Show in sidebar.
-3. On the machine with the device run `sudo usbbridge pair-code`.
+3. On the machine with the device run `sudo usbbridge pair-code`. On an ESP32
+   board, log in to its web page and open Pairing for the code.
 4. In Home Assistant open USB bridge in the sidebar, choose Pair with a
    machine, and enter that machine's address and the code.
 5. Under Peers, choose the machine and Attach the device.
