@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0
+
+- Built from the usb-bridge 0.3.0 release. Two identical devices without a
+  serial number (for example two of the same stick) are now told apart by
+  their port, `vid:pid@busid`, so each can be shared and attached on its
+  own. A device alone of its model keeps its usual `vid:pid` key.
+- Can use devices shared by the new ESP32-P4 board (a network USB hub with
+  Ethernet), as well as the ESP32-S3.
+
 ## 0.2.1
 
 - Fixes the amd64 image failing to start with "/usr/bin/usbbridge: not found".
