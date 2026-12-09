@@ -6,8 +6,9 @@
   serial number (for example two of the same stick) are now told apart by
   their port, `vid:pid@busid`, so each can be shared and attached on its
   own. A device alone of its model keeps its usual `vid:pid` key.
-- Can use devices shared by the new ESP32-P4 board (a network USB hub with
-  Ethernet), as well as the ESP32-S3.
+- Can use devices shared by the new ESP32-P4 board (a high speed network USB
+  hub with its own Ethernet port), as well as the ESP32-S3. Not yet tested
+  with a real Zigbee coordinator in Zigbee2MQTT or ZHA.
 
 ## 0.2.1
 

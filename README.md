@@ -22,7 +22,7 @@ house or at another site:
 * an ESP32-S3 or ESP32-P4 board running the usb-bridge firmware, a small low
   power box that only shares its devices (see
   [suitable boards](https://github.com/mjb-is/usb-bridge/tree/main/firmware/esp32);
-  ESP32-P4 firmware files come with the next usb-bridge release)
+  the ESP32-P4 firmware files are in the usb-bridge 0.3.0 release)
 * another Home Assistant with this app
 
 Home Assistant can also share its own USB devices with any of these.
