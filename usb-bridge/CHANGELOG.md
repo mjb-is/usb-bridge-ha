@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.2
+
+- Built from the usb-bridge 0.3.2 release. The fixes are on the ESP32 boards'
+  own web page (firmware Update button, name card); nothing changes in this
+  app apart from the version.
+
 ## 0.3.1
 
 - Built from the usb-bridge 0.3.1 release, mostly fixes for the ESP32
