@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.1
+
+- Built from the usb-bridge 0.3.1 release, mostly fixes for the ESP32
+  boards. Boards set up fresh on 0.3.1 answer as `usb-bridge.local` and ask
+  for a name of their own at the first login.
+- Serial mode: a USB serial adapter plugged into Home Assistant can be shared
+  as a network serial port instead of over USB/IP (a Serial port option in
+  the share dialog, Change on a shared device).
+- Quicker resends to ESP32 boards on the local network, so USB audio has
+  fewer gaps (60 ms minimum resend time for those connections).
+
 ## 0.3.0
 
 - Built from the usb-bridge 0.3.0 release. Two identical devices without a
