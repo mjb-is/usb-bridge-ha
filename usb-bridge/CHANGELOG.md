@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.3
+
+- Built from the usb-bridge 0.3.3 release. The fix is in the ESP32 board
+  firmware (devices behind a hub on an ESP32-S3 each get their own bus id);
+  nothing changes in this app apart from the version.
+
 ## 0.3.2
 
 - Built from the usb-bridge 0.3.2 release. The fixes are on the ESP32 boards'
