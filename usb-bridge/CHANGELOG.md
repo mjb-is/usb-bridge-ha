@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.0
+
+- Built from the usb-bridge 0.4.0 release.
+- Attaching a serial adapter asks how: as a USB device (USB/IP, the
+  `/dev/serial/by-id/...` path as before) or as a network serial port.
+- Pairing is one way (Home Assistant uses the other machine's devices) or
+  both ways, chosen when pairing; the Reverse switch is now "Both ways".
+- The pairing dialog scrolls in a small window and no longer lists Home
+  Assistant itself or machines already paired.
+- ESP32 boards with the 0.4.0 firmware say they only share, and are shown
+  that way.
+
 ## 0.3.4
 
 - Built from the usb-bridge 0.3.4 release. The fixes are in the ESP32 board

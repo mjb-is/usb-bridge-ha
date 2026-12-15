@@ -54,8 +54,12 @@ start from Settings, Add-ons, Add-on store.
    minutes.
 4. Open USB bridge in the sidebar, choose Pair with a machine, and enter the
    machine's address and the code.
-5. Under Peers, choose the machine and Attach the device.
-6. Point Zigbee2MQTT or ZHA at the device's `/dev/serial/by-id/...` path.
+5. Under Peers, choose the machine and Attach the device. For a serial
+   adapter (a Zigbee stick, for example) the app asks how: as a USB device
+   (USB/IP) or as a network serial port. As a USB device is the usual choice
+   here.
+6. Point Zigbee2MQTT or ZHA at the device's `/dev/serial/by-id/...` path, or
+   at the `tcp://` address the app shows if you chose a network serial port.
 
 If the machine with the device cannot accept connections (4G, CGNAT, no
 port forward), use reverse connect instead: choose Show pairing code here,
