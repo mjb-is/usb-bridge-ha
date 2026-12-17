@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.1
+
+- Built from the usb-bridge 0.4.1 release. The fix is in the ESP32 board
+  firmware (a crash on the first request after a start from power on, with a
+  named device plugged in); nothing changes in this app apart from the
+  version.
+
 ## 0.4.0
 
 - Built from the usb-bridge 0.4.0 release.
