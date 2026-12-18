@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.2
+
+- Built from the usb-bridge 0.4.2 release. Peers can be ticked (or all
+  selected) and unpaired with one question. The rest of 0.4.2 is in the ESP32
+  board firmware: forgetting unplugged devices and paired nodes, several at
+  once; Retry on a P4 port whose device did not answer; the page following a
+  rename; a clearer pairing box.
+
 ## 0.4.1
 
 - Built from the usb-bridge 0.4.1 release. The fix is in the ESP32 board
