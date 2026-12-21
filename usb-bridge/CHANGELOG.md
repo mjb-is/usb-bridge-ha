@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.3
+
+- Built from the usb-bridge 0.4.3 release. With sharing turned off, the note
+  no longer points to Windows Settings. The rest of 0.4.3 is in the ESP32
+  board firmware: attaching a serial adapter in serial mode no longer
+  restarts the board, and a board on Wi-Fi leaves an access point that gives
+  it an address but passes no traffic.
+
 ## 0.4.2
 
 - Built from the usb-bridge 0.4.2 release. Peers can be ticked (or all
